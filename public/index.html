@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiscoverMake — Content Engine</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%238b5cf6'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='18' fill='white'>DM</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">DM</div>
+        <div>
+          <div class="logo-text">DiscoverMake</div>
+          <div class="logo-sub">Content Engine</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="#/" data-route="/" class="active">
+          <span class="nav-icon">&#9638;</span>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="sidebar-section-label">Content Tools</div>
+        <a href="#/blog" data-route="/blog">
+          <span class="nav-icon">&#9997;</span>
+          <span>Blog Generator</span>
+        </a>
+        <a href="#/social" data-route="/social">
+          <span class="nav-icon">&#128172;</span>
+          <span>Social Media</span>
+        </a>
+        <a href="#/video-script" data-route="/video-script">
+          <span class="nav-icon">&#127909;</span>
+          <span>Video Scripts</span>
+        </a>
+        <a href="#/lead-magnet" data-route="/lead-magnet">
+          <span class="nav-icon">&#127919;</span>
+          <span>Lead Magnets</span>
+        </a>
+        <a href="#/email" data-route="/email">
+          <span class="nav-icon">&#9993;</span>
+          <span>Email Campaigns</span>
+        </a>
+        <a href="#/seo" data-route="/seo">
+          <span class="nav-icon">&#128269;</span>
+          <span>SEO Optimizer</span>
+        </a>
+        <a href="#/image" data-route="/image">
+          <span class="nav-icon">&#127912;</span>
+          <span>Image Generator</span>
+        </a>
+      </nav>
+      <div class="sidebar-settings">
+        <a href="#/settings" data-route="/settings" id="settings-link">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <header class="main-header">
+        <h1 id="page-title">Dashboard</h1>
+        <div class="header-status" id="header-status">
+          <span class="status-dot inactive"></span>
+          <span>No API keys configured</span>
+        </div>
+      </header>
+      <div class="page-content" id="page-content">
+        <!-- Dynamic content rendered here -->
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

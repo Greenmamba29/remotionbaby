@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "npx remotion studio src/index.ts",
     "build": "npx remotion render src/index.ts",
-    "upgrade": "npx remotion upgrade"
+    "upgrade": "npx remotion upgrade",
+    "website": "node server.js",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
@@ -20,6 +22,10 @@
     "@remotion/google-fonts": "^4.0.420",
     "@remotion/tailwind": "^4.0.420",
     "@remotion/transitions": "^4.0.420",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "remotion": "^4.0.420"
