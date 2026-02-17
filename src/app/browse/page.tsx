@@ -1,13 +1,22 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CATEGORY_INFO, type SoftwareCategory, type PricingTier } from '@/lib/types';
 import { SOFTWARE_TEMPLATES } from '@/lib/data';
 import { formatPrice, formatNumber, cn } from '@/lib/utils';
 
 export default function BrowsePage() {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
   const [selectedCategory, setSelectedCategory] = useState<SoftwareCategory | 'all'>('all');
+
+  useEffect(() => {
+    if (categoryParam && CATEGORY_INFO.some((c) => c.id === categoryParam)) {
+      setSelectedCategory(categoryParam as SoftwareCategory);
+    }
+  }, [categoryParam]);
   const [selectedTier, setSelectedTier] = useState<PricingTier | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'popular' | 'price_low' | 'price_high' | 'rating'>('popular');

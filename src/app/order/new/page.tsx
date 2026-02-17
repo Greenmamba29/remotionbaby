@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CATEGORY_INFO, URGENCY_CONFIG, type SoftwareCategory, type UrgencyLevel } from '@/lib/types';
 import { SOFTWARE_TEMPLATES, MAKERS } from '@/lib/data';
@@ -18,10 +19,24 @@ const STEPS: { id: Step; label: string }[] = [
 ];
 
 export default function OrderBuilderPage() {
+  const searchParams = useSearchParams();
+  const templateParam = searchParams.get('template');
   const [currentStep, setCurrentStep] = useState<Step>('category');
   const [selectedCategory, setSelectedCategory] = useState<SoftwareCategory | null>(null);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (templateParam) {
+      const template = SOFTWARE_TEMPLATES.find((t) => t.id === templateParam);
+      if (template) {
+        setSelectedCategory(template.category);
+        setSelectedTemplateId(template.id);
+        setSelectedFeatures(template.features.slice(0, 3));
+        setCurrentStep('customize');
+      }
+    }
+  }, [templateParam]);
   const [urgency, setUrgency] = useState<UrgencyLevel>('standard');
   const [customDescription, setCustomDescription] = useState('');
   const [contactName, setContactName] = useState('');
