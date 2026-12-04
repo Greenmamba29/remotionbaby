@@ -32,16 +32,22 @@ const useCrossFade = (
   fadeIn = CROSSFADE,
   fadeOut = CROSSFADE,
 ) => {
-  const inOpacity = interpolate(frame, [0, fadeIn], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const outOpacity = interpolate(
-    frame,
-    [sceneDuration - fadeOut, sceneDuration],
-    [1, 0],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
-  );
+  // A zero-length fade means "no fade": interpolate() throws on a [0, 0] range,
+  // which crashed the opening scene (it passes fadeIn = 0).
+  const inOpacity =
+    fadeIn > 0
+      ? interpolate(frame, [0, fadeIn], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1;
+  const outOpacity =
+    fadeOut > 0
+      ? interpolate(frame, [sceneDuration - fadeOut, sceneDuration], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1;
   return Math.min(inOpacity, outOpacity);
 };
 
